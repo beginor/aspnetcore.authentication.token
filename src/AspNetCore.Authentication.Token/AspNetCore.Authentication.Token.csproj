@@ -3,13 +3,13 @@
   <Import Project="..\package-version.props" />
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <RootNamespace>Beginor.AspNetCore.Authentication.Token</RootNamespace>
     <AssemblyName>Beginor.AspNetCore.Authentication.Token</AssemblyName>
     <Authors>beginor</Authors>
-    <Description>Custom Authentication for aspnetcore 5.0+, allow access your webapi with $token in query string param or the Authorization header with $token {data_access_token} format.</Description>
+    <Description>Custom Authentication for aspnetcore 11.0+, allow access your webapi with $token in query string param or the Authorization header with $token {data_access_token} format.</Description>
     <PackageId>Beginor.AspNetCore.Authentication.Token</PackageId>
     <Owners>beginor</Owners>
     <Title>Beginor.AspNetCore.Authentication.Token</Title>
