@@ -6,10 +6,10 @@ namespace Beginor.AspNetCore.Authentication.Token;
 public static class TokenExtensions {
 
     public static AuthenticationBuilder AddToken(this AuthenticationBuilder builder)
-        => builder.AddToken(TokenOptions.DefaultSchemaName, _ => { });
+        => builder.AddToken(TokenOptions.DefaultSchemeName, _ => { });
 
     public static AuthenticationBuilder AddToken(this AuthenticationBuilder builder, Action<TokenOptions> configureOptions)
-        => builder.AddToken(TokenOptions.DefaultSchemaName, configureOptions);
+        => builder.AddToken(TokenOptions.DefaultSchemeName, configureOptions);
 
     public static AuthenticationBuilder AddToken(this AuthenticationBuilder builder, string authenticationScheme, Action<TokenOptions> configureOptions)
         => builder.AddToken(authenticationScheme, string.Empty, configureOptions);

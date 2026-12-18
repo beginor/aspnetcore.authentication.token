@@ -16,10 +16,7 @@ public class TokenHandler : AuthenticationHandler<TokenOptions> {
         UrlEncoder encoder
     ) : base(options, logger, encoder) { }
 
-    protected new TokenEvents? Events {
-        get => base.Events as TokenEvents;
-        set => base.Events = value;
-    }
+    protected new TokenEvents? Events => base.Events as TokenEvents;
 
     protected override Task<object> CreateEventsAsync() {
         return Task.FromResult<object>(new TokenEvents());
@@ -47,7 +44,7 @@ public class TokenHandler : AuthenticationHandler<TokenOptions> {
     /// Get data access token from request, $token in query string
     /// or from Authorization header in `$token data_access_token` format like jwt.
     /// </summary>
-    private string? GetTokenFromRequest() {
+    private string GetTokenFromRequest() {
         var token = string.Empty;
         if (Request.Query.TryGetValue(Options.ParamName, out var values)) {
             token = values.FirstOrDefault() ?? string.Empty;

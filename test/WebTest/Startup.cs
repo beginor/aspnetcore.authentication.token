@@ -26,14 +26,14 @@ public class Startup {
             Configuration.GetSection("userTokens")
         );
         services.AddSingleton<UserTokenProvider>();
-        services.AddAuthentication(TokenOptions.DefaultSchemaName)
+        services.AddAuthentication(TokenOptions.DefaultSchemeName)
             .AddToken(options => {
                 options.Events = new TokenEvents {
                     OnTokenReceived = context => {
                         var provider = context.HttpContext
                             .RequestServices
                             .GetService<UserTokenProvider>();
-                        var token = provider!.GetById(context.Token!);
+                        var token = provider!.GetById(context.Token);
                         if (token == null) {
                             context.Fail("Invalid token!");
                             return Task.CompletedTask;

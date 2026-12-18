@@ -11,6 +11,6 @@ public class TokenReceivedContext : ResultContext<TokenOptions> {
         TokenOptions options
     ) : base(context, scheme, options) { }
 
-    public string? Token { get; set; }
+    public string Token { get; set; } = string.Empty;
 
 }

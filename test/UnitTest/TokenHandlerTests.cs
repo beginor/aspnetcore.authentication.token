@@ -22,14 +22,14 @@ public class TokenHandlerTests {
         var handler = new TokenHandler(monitor, NullLoggerFactory.Instance, System.Text.Encodings.Web.UrlEncoder.Default);
         var context = new DefaultHttpContext();
         configureRequest(context);
-        var scheme = new AuthenticationScheme(TokenOptions.DefaultSchemaName, TokenOptions.DefaultSchemaName, typeof(TokenHandler));
+        var scheme = new AuthenticationScheme(TokenOptions.DefaultSchemeName, TokenOptions.DefaultSchemeName, typeof(TokenHandler));
         await handler.InitializeAsync(scheme, context);
         return await handler.AuthenticateAsync();
     }
 
     private static TokenEvents SuccessEvents(Action<string> onToken) => new() {
         OnTokenReceived = context => {
-            onToken(context.Token!);
+            onToken(context.Token);
             context.Principal = new System.Security.Claims.ClaimsPrincipal(
                 new System.Security.Claims.ClaimsIdentity("test")
             );
