@@ -7,6 +7,7 @@
     <Project Path="src/AspNetCore.Authentication.Token/AspNetCore.Authentication.Token.csproj" />
   </Folder>
   <Folder Name="/test/">
+    <Project Path="test/UnitTest/UnitTest.csproj" />
     <Project Path="test/WebTest/WebTest.csproj" />
   </Folder>
 </Solution>

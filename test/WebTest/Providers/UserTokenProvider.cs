@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.Extensions.Options;
 using WebTest.Models;
 
@@ -18,7 +20,9 @@ public class UserTokenProvider {
         if (id == null) {
             throw new ArgumentNullException(nameof(id));
         }
-        return tokens.FirstOrDefault(tk => tk.Id == id);
+        var idBytes = Encoding.UTF8.GetBytes(id);
+        return tokens.FirstOrDefault(tk => tk.Id != null &&
+            CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(tk.Id), idBytes));
     }
 
 }

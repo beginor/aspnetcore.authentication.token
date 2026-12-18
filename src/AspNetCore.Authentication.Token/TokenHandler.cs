@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Text.Encodings.Web;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
@@ -37,6 +38,7 @@ public class TokenHandler : AuthenticationHandler<TokenOptions> {
             if (tokenReceivedContext.Result != null) {
                 return tokenReceivedContext.Result;
             }
+            Logger.LogDebug("Token received but no authentication result was set by the TokenReceived event.");
         }
         return AuthenticateResult.NoResult();
     }
@@ -48,12 +50,12 @@ public class TokenHandler : AuthenticationHandler<TokenOptions> {
     private string? GetTokenFromRequest() {
         var token = string.Empty;
         if (Request.Query.TryGetValue(Options.ParamName, out var values)) {
-            token = values.ToString();
+            token = values.FirstOrDefault() ?? string.Empty;
         }
         if (!string.IsNullOrEmpty(token)) {
             return token;
         }
-        string? authorization = Request.Headers.Authorization;
+        string? authorization = Request.Headers.Authorization.FirstOrDefault();
         if (!string.IsNullOrEmpty(authorization)) {
             var scheme = $"{Options.ParamName} ";
             if (authorization.StartsWith(scheme, StringComparison.OrdinalIgnoreCase)) {

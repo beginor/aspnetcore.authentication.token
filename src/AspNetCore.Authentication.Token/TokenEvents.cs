@@ -7,6 +7,6 @@ public class TokenEvents {
 
     public Func<TokenReceivedContext, Task> OnTokenReceived { get; set; } = context => Task.CompletedTask;
 
-    public virtual Task TokenReceived(TokenReceivedContext context) => OnTokenReceived(context);
+    public virtual Task TokenReceived(TokenReceivedContext context) => OnTokenReceived?.Invoke(context) ?? Task.CompletedTask;
 
 }

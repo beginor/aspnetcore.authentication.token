@@ -10,6 +10,8 @@ Please refer to [Setup.cs](test/WebTest/Startup.cs#L35) .
 Usage:
 
 1. Simply put a `$token` parameter in query string, this is the prefered;
+   > Note: query string tokens may leak into access logs, browser history and `Referer` headers.
+   > Prefer the `Authorization` header in production.
 
    ```url
    http://localhost:5000/weatherforcast?$token=your_data_access_token

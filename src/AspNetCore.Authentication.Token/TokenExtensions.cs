@@ -1,8 +1,5 @@
 ﻿using System;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Options;
 
 namespace Beginor.AspNetCore.Authentication.Token; 
 
@@ -18,7 +15,6 @@ public static class TokenExtensions {
         => builder.AddToken(authenticationScheme, string.Empty, configureOptions);
 
     public static AuthenticationBuilder AddToken(this AuthenticationBuilder builder, string authenticationScheme, string displayName, Action<TokenOptions> configureOptions) {
-        builder.Services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<TokenOptions>, TokenPostConfigureOptions>());
         return builder.AddScheme<TokenOptions, TokenHandler>(authenticationScheme, displayName, configureOptions);
     }
 

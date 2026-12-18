@@ -7,8 +7,8 @@
 `release.env` 是发布元数据的唯一来源，共四个变量：
 
 ```bash
-export PACKAGE_VERSION="10.0.1"          # 必须大于 nuget.org 上已有版本
-export PACKAGE_RELEASE_NOTES="Update to .NET 10.0.1;"
+export PACKAGE_VERSION="11.0.0"          # 必须大于 nuget.org 上已有版本
+export PACKAGE_RELEASE_NOTES="Update to .NET 11.0;"
 export PACKAGE_TAGS="authentication,aspnetcore"
 export PACKAGE_PROJECT_URL="https://github.com/beginor/aspnetcore.authentication.token"
 ```

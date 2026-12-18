@@ -42,7 +42,7 @@ public class Startup {
                             new(ClaimTypes.NameIdentifier, token.Id!),
                             new(ClaimTypes.Name, token.Username!)
                         };
-                        claims.AddRange(token.Roles!.Select(role => new Claim(ClaimTypes.Role, role)));
+                        claims.AddRange((token.Roles ?? Enumerable.Empty<string>()).Select(role => new Claim(ClaimTypes.Role, role)));
                         var identity = new ClaimsIdentity(claims, context.Scheme.Name);
                         var principal = new ClaimsPrincipal(identity);
                         context.Principal = principal;
